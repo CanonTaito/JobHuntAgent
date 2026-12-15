@@ -30,14 +30,14 @@ public sealed class ResumeParserAgentTests
     {
         var chat = new ScriptedChatClient(ValidProfile);
         var agent = new ResumeParserAgent(chat, NullLoggerFactory.Instance);
-        var resume = "Canon Taito\ncanon.taito@example.com\n0487 100 384\nSenior Software Engineer";
+        var resume = "Canon Taito\ncanon.taito@example.com\n0491 570 156\nSenior Software Engineer";
 
         await agent.ParseAsync(resume, Name);
 
         var userMessage = chat.LastMessages.Single(message => message.Role == ChatRole.User).Text;
         Assert.DoesNotContain("Canon", userMessage);
         Assert.DoesNotContain("canon.taito@example.com", userMessage);
-        Assert.DoesNotContain("0487 100 384", userMessage);
+        Assert.DoesNotContain("0491 570 156", userMessage);
         Assert.Contains("[NAME]", userMessage);
         Assert.Contains("[EMAIL]", userMessage);
         Assert.Contains("[PHONE]", userMessage);
