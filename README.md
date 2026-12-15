@@ -432,3 +432,7 @@ At a high level: a Minimal API (ASP.NET Core) plus a small React/Vite frontend. 
 1. Copy `src/JobHunt.Api/profile.sample.json` to `src/JobHunt.Api/profile.json` and edit it, then pull the models: `ollama pull gemma3`, `ollama pull qwen2.5:3b` and `ollama pull nomic-embed-text`.
 2. Start the API with `dotnet run --project src/JobHunt.Api` (<http://localhost:5051>) and the web app with `npm --prefix src/JobHunt.Web run dev` (<http://localhost:5173>).
 3. Scan a JD on the Scan page, then Match on the Match page, or discover jobs from the offline demo source (set `Jobs:Source` to `seek` for live SEEK listings). Use the Tracker to move through Scored → Shortlisted → Tailored → AwaitingApproval → Applied, record outcomes, and generate follow-ups.
+
+## Licence
+
+[MIT](LICENSE).
